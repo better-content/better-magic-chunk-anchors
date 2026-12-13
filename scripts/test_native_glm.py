@@ -31,13 +31,13 @@ class GlmRecipeControls(unittest.TestCase):
     def projection(self, scope=None, inventory=None, root=None, override=None):
         return p.project(scope or SCOPE, 'anchors', root or ROOT_INDEX, inventory or INVENTORY, override or (lambda resource: False))
 
-    def test_actual18_roots_D20_Root16_typed13_and_all210_rows(self):
+    def test_actual18_roots_D20_Root16_typed13_and_all207_rows(self):
         data = self.projection()
         self.assertEqual(18, len(BINDINGS['originals']))
         self.assertEqual(SCOPE['profiles']['anchors']['ordered_ids'], data['ordered_ids'])
         self.assertEqual(16, len(data['rows']))
         self.assertEqual(13, len(data['typed_ids']))
-        self.assertEqual(210, len(data['root_ordered_entries_outside_domain']))
+        self.assertEqual(207, len(data['root_ordered_entries_outside_domain']))
         self.assertEqual(4, len(data['explicit_exclusions']))
 
     def test_wrong_order_rejected_by_actual_projection(self):

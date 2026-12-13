@@ -82,8 +82,11 @@ def project(scope, profile, root_index, inventory, root_override):
     """Selection is declaration INTERSECT explicit Root membership, before resource/type checks."""
     spec = scope['profiles'][profile]
     root_ids = root_index['entries']
-    require(root_index['replace'] is True and len(root_ids) == 226 and len(set(root_ids)) == 226,
-            'Canonical Root226 policy missing/duplicate/changed schema')
+    retired = {'better_chemlib_hazards:placed_nuclear_state',
+               'projectvibrantjourneys:straw_from_short_grass', 'tacz:loot_table_injector'}
+    require(root_index['replace'] is True and len(root_ids) == 223 and len(set(root_ids)) == 223
+            and retired.isdisjoint(root_ids),
+            'Canonical Root223 policy missing/duplicate/changed schema')
     declarations = {}
     for component in inventory:
         for index in component['indexes']:
