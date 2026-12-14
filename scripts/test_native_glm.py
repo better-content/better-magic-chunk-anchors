@@ -31,14 +31,15 @@ class GlmRecipeControls(unittest.TestCase):
     def projection(self, scope=None, inventory=None, root=None, override=None):
         return p.project(scope or SCOPE, 'anchors', root or ROOT_INDEX, inventory or INVENTORY, override or (lambda resource: False))
 
-    def test_actual18_roots_D20_Root16_typed13_and_all207_rows(self):
+    def test_actual18_roots_D16_Root16_typed13_and_all207_rows(self):
         data = self.projection()
         self.assertEqual(18, len(BINDINGS['originals']))
         self.assertEqual(SCOPE['profiles']['anchors']['ordered_ids'], data['ordered_ids'])
         self.assertEqual(16, len(data['rows']))
         self.assertEqual(13, len(data['typed_ids']))
         self.assertEqual(207, len(data['root_ordered_entries_outside_domain']))
-        self.assertEqual(4, len(data['explicit_exclusions']))
+        self.assertEqual([], data['explicit_exclusions'])
+        self.assertEqual([], data['excluded_original_resources'])
 
     def test_wrong_order_rejected_by_actual_projection(self):
         scope = copy.deepcopy(SCOPE)
@@ -92,10 +93,20 @@ class GlmRecipeControls(unittest.TestCase):
     def test_omission_authority_does_not_depend_on_resource_absence(self):
         inventory = copy.deepcopy(INVENTORY)
         goety = next(c for c in inventory if c['coordinate'] == 'curse.maven:goety-586095:9943040')
-        for identifier in SCOPE['profiles']['anchors']['explicit_exclusions']:
+        # Goety removed these declarations. Recreate the former domain only in
+        # this control so the omission test remains non-vacuous.
+        scope = copy.deepcopy(SCOPE)
+        excluded = ['goety:' + key for key in ('chill_fabric_dig', 'dark_fabric_dig', 'gale_fabric_dig', 'jade_dig')]
+        index = next(i for i in goety['indexes'] if 'goety:instant_pick' in i['entries'])
+        self.assertTrue(set(excluded).isdisjoint(index['entries']))
+        index['entries'].extend(excluded)
+        with self.assertRaises(p.GlmError): self.projection(inventory=inventory)
+        scope['profiles']['anchors']['explicit_exclusions'] = excluded
+        for identifier in excluded:
             namespace, key = identifier.split(':')
             goety['resources'][f'data/{namespace}/loot_modifiers/{key}.json'] = b'{"type":"synthetic:unused-control-only"}\n'
-        data = self.projection(inventory=inventory)
+        data = self.projection(scope=scope, inventory=inventory)
+        self.assertEqual(4, len(data['excluded_original_resources']))
         self.assertEqual(16, len(data['rows']))
         self.assertTrue(all(not row['original_definition_missing'] for row in data['excluded_original_resources']))
 

@@ -113,12 +113,7 @@
         "goety:spirit_fabric_dig",
         "pneumaticcraft:dungeon_loot"
       ],
-      "explicit_exclusions": [
-        "goety:chill_fabric_dig",
-        "goety:dark_fabric_dig",
-        "goety:gale_fabric_dig",
-        "goety:jade_dig"
-      ],
+      "explicit_exclusions": [],
       "typed_ids": [
         "condition|forge:loot_table_id",
         "condition|minecraft:any_of",
@@ -219,7 +214,7 @@
   "original_class_witnesses": {
     "com.Polarice3.Goety.Goety": {
       "coordinate": "curse.maven:goety-586095:9943040",
-      "sha256": "e32705644eb213b67a325809df29e478f573b77554ffcce8fac396e8651c38b9"
+      "sha256": "aefb0db29a243d2e5527dabdf353b6876e8f746a78f45a1ebbbcc8e0240dd502"
     },
     "com.Polarice3.Goety.common.loot.AddItemLootModifier": {
       "coordinate": "curse.maven:goety-586095:9943040",

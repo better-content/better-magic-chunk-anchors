@@ -97,7 +97,7 @@ def project(scope, profile, root_index, inventory, root_override):
     require(selected == spec['ordered_ids'], 'Exact Root-ordered own-domain membership drift')
     require(excluded == spec['explicit_exclusions'], 'Explicit Root exclusion drift')
     require(len(selected) == spec['expected_count'] == 16, 'Empty/full/out-of-domain projection')
-    require(len(declarations) == len(selected) + 4, 'Original SDK declaration domain drift')
+    require(len(declarations) == 16 + len(spec['explicit_exclusions']), 'Original SDK declaration domain drift')
     rows, used, witnesses = [], set(), set()
     for identifier in selected:
         require(len(declarations[identifier]) == 1, 'Duplicate in-scope SDK declaration')
