@@ -35,18 +35,18 @@
           "root_pin": "mods/ars-nouveau.pw.toml"
         },
         {
-          "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:7307654",
-          "sha256": "d33c6d8ca709ba9b5b238b8919a06c2b2dc3903535f452aac965a15d01713d43",
+          "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:8411196",
+          "sha256": "8d5117f18a3f80eb6670cfb04f0a42a103195972bfdf429d2181587958ec4c38",
           "root_pin": "mods/pneumaticcraft-repressurized.pw.toml"
         },
         {
-          "coordinate": "curse.maven:blood-magic-224791:7956981",
-          "sha256": "e88af6d512e522a47286fc87015ed290c5d41be7a51c3ef59a391e85bc1fd4a0",
+          "coordinate": "curse.maven:blood-magic-224791:8516586",
+          "sha256": "8bf5750c4ff10b13f1cfc57efeadb321e11d52a882c3905006dfe3287c3bedf0",
           "root_pin": "mods/blood-magic.pw.toml"
         },
         {
-          "coordinate": "curse.maven:goety-586095:8087429",
-          "sha256": "2d1a9c2621980af2425ebbb1fde62b6a12ce90f4733120d953a2af2b5cbf28a9",
+          "coordinate": "curse.maven:goety-586095:9943040",
+          "sha256": "9702cabd1e7b9a8ab923d838ade4bc46f4efc3c327b45a843061343c7525c1af",
           "root_pin": "mods/goety.pw.toml"
         },
         {
@@ -60,8 +60,8 @@
           "root_pin": null
         },
         {
-          "coordinate": "curse.maven:power-grid-1321420:7714613",
-          "sha256": "390f8d34b8bdf4c55ed198f51e03a37ceb74e717cfdebdff315c450187f74b3a",
+          "coordinate": "curse.maven:power-grid-1321420:8880703",
+          "sha256": "9a0a0cdb6b60d42bfaa8898d606e4a1a084e09335a62ce0853549a3bf6027991",
           "root_pin": null
         },
         {
@@ -218,19 +218,19 @@
   },
   "original_class_witnesses": {
     "com.Polarice3.Goety.Goety": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "e32705644eb213b67a325809df29e478f573b77554ffcce8fac396e8651c38b9"
     },
     "com.Polarice3.Goety.common.loot.AddItemLootModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "8b7407f70e863b17e705536a9fde3180aa3eb9b74a23251f10fff0e61c803208"
     },
     "com.Polarice3.Goety.init.ModLootModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "cd83b165b05d92d9e8273511e90541da8878a8be7cc45f46dcee555cde32f549"
     },
     "com.Polarice3.Goety.init.ModLootModifier$InstantPickModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "880e40ec107eaadebfcaa73f9b5cafb57a6f5731ec93503fbabf49ca50e3988f"
     },
     "com.google.common.collect.ImmutableMap$Builder": {
@@ -282,15 +282,15 @@
       "sha256": "2e9444a76586d507872d354f6e00f6c4bde6d897ca4e8d5d2cd73928d9978ed8"
     },
     "me.desht.pneumaticcraft.PneumaticCraftRepressurized": {
-      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:7307654",
+      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:8411196",
       "sha256": "778468f7732fe09711ae407b35c7b60ff2a8d728374829892b00b28aadfa0a1b"
     },
     "me.desht.pneumaticcraft.common.core.ModLootModifiers": {
-      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:7307654",
+      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:8411196",
       "sha256": "f9e9f9f35b00b5f34d642b5ad2a4ac85df7a77fd5907d94da8400ccc62ae0f7f"
     },
     "me.desht.pneumaticcraft.common.loot.PNCDungeonLootModifier": {
-      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:7307654",
+      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:8411196",
       "sha256": "08cb90f6ca939ff97bf1bc1e485be3969bbddf2eef5f59f42ee6ac663d9f9878"
     },
     "net.minecraft.world.level.storage.loot.predicates.AnyOfCondition$Serializer": {
@@ -339,38 +339,38 @@
     },
     "net.minecraftforge.registries.RegistryObject": {
       "coordinate": "mappedForgeSdk",
-      "sha256": "846e9dd59e357a1e5d8d74f4fbd267062976c67f53b8e92f844120f49c254a18"
+      "sha256": "a3dafdba150a8c07a1b72d38d66b3b02a133118f62e77433a099ea45cd7b63d2"
     },
     "wayoftime.bloodmagic.BloodMagic": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "cc3e5f06620ae2566ca25fdf94a3873d45ba566ac3e8590f9ca6cf48aa962c9a"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "fa64f730fe86823a8d74016fb7bf445522c92cec37434972032066c3216f159b"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier$FortuneModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "34dafbd6153eacb034dd998e11b36fb276dd8a807546caccd2364f8849fd9fe1"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier$LootingModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "2b1572728b28c25118c600516568074ef14e40dc8b4c88ee6876ea1d9c40923c"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier$SilkTouchTestModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "56a393b404d7e4efdf13b290066d9c20e512c354d2362f30959963d34034cfec"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier$SmeltingModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "e3387d4e6276ac8430736da6b8bc0666ed87cafaa78d38d0b9f3e34d82e2c45b"
     },
     "wayoftime.bloodmagic.loot.GlobalLootModifier$VoidingModifier": {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "sha256": "3dce68e06b6ff6447ba81c5ba1a361baf70303be36bf797e14db40b04574154a"
     }
   },
-  "canonical_Root_index_sha256": "b818c7778ba162aac2efa6ef5d30ec6c4fb2d687115c6a3e017213e13967fc60",
+  "canonical_Root_index_sha256": "9b0ed9960fe69febf4d07b517fa8afac28b002bdf322acd91e363629c453dcf3",
   "runtime_class_witnesses": {
     "com.mojang.serialization.MapCodec$MapCodecCodec": "d93dce192f408cc96859d964bd8f69f1e8f232c8b2f526e367fea81ff9fe9d7a",
     "com.mojang.serialization.Decoder": "0dca86764cdfda2adebfa9fc47d0cc23277978e0a11d9ddf92090bfc59c6b45f",
@@ -384,7 +384,7 @@
     "net.minecraftforge.common.loot.LootModifierManager": "189fc5d8f28c881a070b56df6d0ce8dffd164010d40838b42f173407bd345a84",
     "net.minecraftforge.common.loot.IGlobalLootModifier": "6a07c083239f982b9779006aa68d31c72591204ad164771f39c2af4cec681030",
     "net.minecraftforge.registries.ForgeRegistry": "13bd124d9cb8733eed11812a1228a0189a9cfa49837c866fc9dff14c6de77606",
-    "net.minecraftforge.registries.RegistryObject": "846e9dd59e357a1e5d8d74f4fbd267062976c67f53b8e92f844120f49c254a18",
+    "net.minecraftforge.registries.RegistryObject": "a3dafdba150a8c07a1b72d38d66b3b02a133118f62e77433a099ea45cd7b63d2",
     "com.mojang.serialization.Codec": "e3397a5528925def3d0f68a3057ae38ebf9cd47ac7c1023d89f4dd8b8894917c",
     "com.mojang.serialization.MapCodec": "aa3e0984fe95a0b05805a6816779e014412e1fd9eba6f8a5ae491cbbc5681c91",
     "com.mojang.serialization.codecs.RecordCodecBuilder": "2e9444a76586d507872d354f6e00f6c4bde6d897ca4e8d5d2cd73928d9978ed8",

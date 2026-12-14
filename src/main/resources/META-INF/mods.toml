@@ -40,7 +40,7 @@ side="BOTH"
 [[dependencies.${modId}]]
 modId="pneumaticcraft"
 mandatory=true
-versionRange="[6.0.22,)"
+versionRange="[6.0.23,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -61,7 +61,7 @@ side="BOTH"
 [[dependencies.${modId}]]
 modId="goety"
 mandatory=true
-versionRange="[2.5.53.1]"
+versionRange="[2.5.61.1]"
 ordering="AFTER"
 side="BOTH"
 

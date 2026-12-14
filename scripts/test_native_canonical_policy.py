@@ -42,8 +42,11 @@ class CanonicalInputs(unittest.TestCase):
 
     def test_transport_readonly_exact_and_no_world_preparation(self):
         destination, run = self.layout()
-        receipt = p.materialize(ROOT, SNAPSHOT, destination, run,
-                                {'exit': 0, 'source_control_only': True, 'retained_parent': str(E)})
+        receipt = p.materialize(ROOT, SNAPSHOT, destination, run)
+        self.assertEqual(str(destination.resolve()), receipt['input_directory'])
+        self.assertEqual(str(run.resolve()), receipt['actual_configured_run'])
+        self.assertEqual(run.name, receipt['token'])
+        self.assertNotIn('registration', receipt)
         self.assertEqual(36, receipt['count'])
         self.assertFalse(run.exists())
         self.assertEqual(39, len([q for q in destination.rglob('*') if q.is_file()]))

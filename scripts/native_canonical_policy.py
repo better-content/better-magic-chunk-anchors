@@ -95,10 +95,10 @@ def write_new(path, data):
     path.chmod(0o444)
 
 
-def materialize(root, snapshot, destination, run, registration, glm_bindings=None):
+def materialize(root, snapshot, destination, run, glm_bindings=None):
     manifest, head = validate_inputs(root, snapshot)
     validate_destination(destination, run)
-    # Caller must register this exact retained boundary BEFORE this first write.
+    # Claim the run's private input directory exclusively. Never adopt a partial attempt.
     destination.mkdir(parents=True, exist_ok=False)
     paths = ['manifest.json', 'pack/pack.mcmeta'] + ['pack/' + row['pack_path'] for row in manifest['files']]
     for name in paths:
@@ -117,11 +117,11 @@ def materialize(root, snapshot, destination, run, registration, glm_bindings=Non
         glm_receipt = {'count': len(projection['projection']['ordered_ids']),
                        'manifest_sha256': digest((destination / 'glm/manifest.json').read_bytes()),
                        'index_sha256': projection['index_sha256']}
-    receipt = {'phase': 'registered-before-write nonshipping canonical inputs',
+    receipt = {'phase': 'repository-local nonshipping canonical inputs',
                'utc': datetime.now(timezone.utc).isoformat(), 'actual_configured_run': str(run.resolve()),
                'token': run.name, 'pack_id': PACK_ID, 'manifest_sha256': MANIFEST_SHA256,
                'original_root_head': manifest['root_head'], 'current_root_head': head,
-               'registration': registration, 'count': 36}
+               'input_directory': str(destination.resolve()), 'count': 36}
     if glm_receipt is not None:
         receipt['canonical_glm_component'] = glm_receipt
     write_new(destination / 'preparation.json', (json.dumps(receipt, indent=2) + '\n').encode())
@@ -157,12 +157,11 @@ def check_archives(paths):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['prepare', 'finish', 'archives'])
+    parser.add_argument('action', choices=['prepare', 'archives'])
     parser.add_argument('--root', type=Path)
     parser.add_argument('--snapshot', type=Path)
     parser.add_argument('--destination', type=Path)
     parser.add_argument('--run', type=Path)
-    parser.add_argument('--owner')
     parser.add_argument('--archive', type=Path, action='append', default=[])
     parser.add_argument('--glm-bindings-stdin', action='store_true')
     args = parser.parse_args()
@@ -171,28 +170,15 @@ def main():
             parser.error('Need the actual runtime and sources archives')
         check_archives(args.archive)
         return
-    if any(value is None for value in [args.root, args.destination, args.run, args.owner]):
-        parser.error('prepare/finish require canonical root, destination, actual run and stable activity owner')
-    task = 'source-anchors-canonical-' + args.run.name
-    facade = args.root / 'maintenance.main.kts'
-    command = [str(facade), args.action if args.action == 'finish' else 'begin', '--task', task, '--owner', args.owner]
-    if args.action == 'finish':
-        subprocess.run(command, cwd=args.root, check=True)
-        return  # Closure only. No input/world/evidence/cache deletion.
-    if args.snapshot is None:
-        parser.error('prepare requires approved snapshot')
+    if any(value is None for value in [args.root, args.destination, args.run, args.snapshot]):
+        parser.error('prepare requires canonical root, destination, actual run and approved snapshot')
     if not args.glm_bindings_stdin:
         parser.error('Owning fresh preparation requires automatic actual-graph GLM bindings on stdin')
     import sys
     glm_bindings = sys.stdin.buffer.read(4 * 1024 * 1024 + 1)
     if not glm_bindings or len(glm_bindings) > 4 * 1024 * 1024:
         parser.error('Missing/overflow automatic actual-graph GLM bindings')
-    validate_inputs(args.root, args.snapshot)
-    validate_destination(args.destination, args.run)
-    command += ['--path', str(args.destination.resolve()), '--no-build-cache']
-    registered = subprocess.run(command, cwd=args.root, capture_output=True, text=True, check=True)
-    materialize(args.root, args.snapshot, args.destination, args.run,
-                {'command': command, 'exit': registered.returncode, 'stdout': registered.stdout}, glm_bindings)
+    materialize(args.root, args.snapshot, args.destination, args.run, glm_bindings)
 
 
 if __name__ == '__main__':

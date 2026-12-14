@@ -91,7 +91,7 @@ class GlmRecipeControls(unittest.TestCase):
 
     def test_omission_authority_does_not_depend_on_resource_absence(self):
         inventory = copy.deepcopy(INVENTORY)
-        goety = next(c for c in inventory if c['coordinate'] == 'curse.maven:goety-586095:8087429')
+        goety = next(c for c in inventory if c['coordinate'] == 'curse.maven:goety-586095:9943040')
         for identifier in SCOPE['profiles']['anchors']['explicit_exclusions']:
             namespace, key = identifier.split(':')
             goety['resources'][f'data/{namespace}/loot_modifiers/{key}.json'] = b'{"type":"synthetic:unused-control-only"}\n'

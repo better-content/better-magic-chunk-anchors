@@ -7,6 +7,7 @@ plugins {
 
 val minecraftVersion = property("minecraft_version") as String
 val forgeVersion = property("forge_version") as String
+val forgeMinVersion = property("forge_min_version") as String
 val createVersion = property("create_maven_version") as String
 val ponderVersion = property("ponder_version") as String
 val flywheelVersion = property("flywheel_version") as String
@@ -66,17 +67,17 @@ dependencies {
     implementation(deobf("com.tterrag.registrate:Registrate:$registrateVersion"))
     implementation("io.github.llamalad7:mixinextras-forge:0.5.4")
     compileOnly(deobf("curse.maven:ars-nouveau-401955:6688854"))
-    compileOnly(deobf("curse.maven:pneumaticcraft-repressurized-281849:7307654"))
-    compileOnly(deobf("curse.maven:goety-586095:8087429"))
+    compileOnly(deobf("curse.maven:pneumaticcraft-repressurized-281849:8411196"))
+    compileOnly(deobf("curse.maven:goety-586095:9943040"))
     runtimeOnly(deobf("curse.maven:ars-nouveau-401955:6688854"))
-    runtimeOnly(deobf("curse.maven:pneumaticcraft-repressurized-281849:7307654"))
-    runtimeOnly(deobf("curse.maven:blood-magic-224791:7956981"))
-    runtimeOnly(deobf("curse.maven:goety-586095:8087429"))
+    runtimeOnly(deobf("curse.maven:pneumaticcraft-repressurized-281849:8411196"))
+    runtimeOnly(deobf("curse.maven:blood-magic-224791:8516586"))
+    runtimeOnly(deobf("curse.maven:goety-586095:9943040"))
     runtimeOnly(deobf("curse.maven:malum-484064:6646111"))
     // Actual production JEED 2.2.5 (CF532286/6172935), raw JAR SHA1
     // 9f6b1884ad8b81c0e8796daf7871eeb54271f27b; keep declared transitive dependencies.
     runtimeOnly(deobf("curse.maven:jeed-532286:6172935"))
-    runtimeOnly(deobf("curse.maven:power-grid-1321420:7714613"))
+    runtimeOnly(deobf("curse.maven:power-grid-1321420:8880703"))
     runtimeOnly(deobf("curse.maven:patchouli-306770:7731017"))
     runtimeOnly(deobf("curse.maven:curios-309927:6418456"))
     runtimeOnly(deobf("curse.maven:geckolib-388172:7553267"))
@@ -88,7 +89,7 @@ dependencies {
 tasks.processResources {
     val props = mapOf(
         "minecraftVersion" to minecraftVersion,
-        "forgeVersion" to forgeVersion,
+        "forgeVersion" to forgeMinVersion,
         "modId" to modId,
         "modName" to modName,
         "modVersion" to modVersion,

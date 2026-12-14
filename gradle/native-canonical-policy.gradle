@@ -19,11 +19,6 @@ def inputs = file('.native-fixture-inputs/' + runDirectory.name).canonicalFile
 def snapshot = file('gradle/canonical-malum-policy')
 def script = file('scripts/native_canonical_policy.py')
 def canonicalRoot = file(providers.environmentVariable('BC_CANONICAL_PACK_ROOT').orElse('/home/dev/better-content-modpack').get())
-def activityOwner = {
-    def owner = providers.environmentVariable('BC_OWNER_SESSION').orElse(providers.environmentVariable('PI_SESSION_ID')).orNull
-    if (!owner) throw new GradleException('Native canonical fixture requires a stable BC_OWNER_SESSION or PI_SESSION_ID activity owner')
-    owner
-}
 // Same owning mod, ONLY the actual gameTestServer RunConfig. No client/server/datagen attachment.
 nativeRun.mods.getByName(project.property('mod_id').toString()).source(fixture)
 nativeRun.property('bc.source.anchors.canonicalInputs', inputs.absolutePath)
@@ -35,25 +30,12 @@ tasks.register('prepareNativeCanonicalPolicy') {
         exec {
             standardInput = new ByteArrayInputStream(bindings)
             commandLine('python3', '-B', script, 'prepare', '--root', canonicalRoot, '--snapshot', snapshot,
-                '--destination', inputs, '--run', runDirectory, '--owner', activityOwner(), '--glm-bindings-stdin')
+                '--destination', inputs, '--run', runDirectory, '--glm-bindings-stdin')
         }
-    }
-}
-tasks.register('finishNativeCanonicalPolicyActivity') {
-    doLast {
-        if (new File(inputs, 'preparation.json').isFile()) {
-            exec {
-                commandLine('python3', '-B', script, 'finish', '--root', canonicalRoot,
-                    '--destination', inputs, '--run', runDirectory, '--owner', activityOwner())
-            }
-        }
-        // A failed partial stays registered/retained for explicit owner closure after quiet proof.
-        // finish closes activity only; no input/world/log/cache is deleted.
     }
 }
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     dependsOn('prepareNativeCanonicalPolicy', 'nativeFixtureClasses')
-    finalizedBy('finishNativeCanonicalPolicyActivity')
     doLast {
         def proofFile = new File(runDirectory, 'native-canonical-malum-resources.json')
         if (!proofFile.isFile()) throw new GradleException('Missing actual pre-test effective canonical resource proof')

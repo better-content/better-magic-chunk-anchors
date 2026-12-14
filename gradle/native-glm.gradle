@@ -19,7 +19,7 @@ originalSpecs.each { dependencies.add(raw.name, it.coordinate) }
 def normal = { String value -> value.split(':').take(3).join(':').replaceAll(/_mapped_.*/, '') }
 
 // Evaluated ONLY inside the ordinary owning prepare task's action, never at configuration time.
-// Serialized through stdin; the existing producer registers its exact retained token BEFORE writing it.
+// Serialized through stdin into the owning run's exclusive per-UUID input directory.
 // Pure projection controls consume only these real SDK archives. This is not a native profile.
 def projectionBindings = {
     def rawArtifacts = raw.resolvedConfiguration.resolvedArtifacts
@@ -40,7 +40,8 @@ def projectionBindings = {
         }
     }
     def runtimeFiles = fixture.runtimeClasspath.files.findAll { it.isFile() && it.name.endsWith('.jar') }.collect { it.canonicalFile }.unique()
-    def supplemental = [mappedForgeSdk: { it.name == 'forge-1.20.1-47.4.13_mapped_official_1.20.1.jar' },
+    def forgeSdk = "forge-1.20.1-${project.property('forge_version')}_mapped_official_1.20.1.jar"
+    def supplemental = [mappedForgeSdk: { it.name == forgeSdk },
                         actualDfuSdk: { it.name.startsWith('datafixerupper-') },
                         actualGuavaSdk: { it.name.startsWith('guava-') }].collect { coordinate, predicate ->
         def matches = runtimeFiles.findAll(predicate)

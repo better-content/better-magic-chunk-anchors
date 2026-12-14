@@ -71,8 +71,8 @@ public final class CanonicalPolicyFixture {
             require(PACK_ID.equals(prepared.get("pack_id").getAsString())
                             && MANIFEST_SHA256.equals(prepared.get("manifest_sha256").getAsString())
                             && tokenRoot.getFileName().toString().equals(prepared.get("token").getAsString())
-                            && prepared.getAsJsonObject("registration").get("exit").getAsInt() == 0,
-                    "Missing token-bound registered input preparation");
+                            && tokenRoot.toRealPath().equals(Path.of(prepared.get("input_directory").getAsString())),
+                    "Canonical preparation does not match this run's input directory");
             Path packRoot = tokenRoot.resolve("pack");
             require(manifest.get("fixture_pack_metadata_sha256").getAsString().equals(sha256(Files.readAllBytes(packRoot.resolve("pack.mcmeta")))),
                     "Canonical format15 metadata changed");

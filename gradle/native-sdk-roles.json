@@ -44,9 +44,9 @@
       "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af"
     },
     {
-      "coordinate": "curse.maven:blood-magic-224791:7956981",
+      "coordinate": "curse.maven:blood-magic-224791:8516586",
       "role": "upstream_original",
-      "sha256": "e88af6d512e522a47286fc87015ed290c5d41be7a51c3ef59a391e85bc1fd4a0"
+      "sha256": "8bf5750c4ff10b13f1cfc57efeadb321e11d52a882c3905006dfe3287c3bedf0"
     },
     {
       "coordinate": "curse.maven:curios-309927:6418456",
@@ -64,9 +64,9 @@
       "sha256": "8b90e11871a58b63816e99c529e6c932bc88e6beb3fec97ad618e22217df3250"
     },
     {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "role": "upstream_original",
-      "sha256": "2d1a9c2621980af2425ebbb1fde62b6a12ce90f4733120d953a2af2b5cbf28a9"
+      "sha256": "9702cabd1e7b9a8ab923d838ade4bc46f4efc3c327b45a843061343c7525c1af"
     },
     {
       "coordinate": "curse.maven:jeed-532286:6172935",
@@ -89,14 +89,14 @@
       "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5"
     },
     {
-      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:7307654",
+      "coordinate": "curse.maven:pneumaticcraft-repressurized-281849:8411196",
       "role": "upstream_original",
-      "sha256": "d33c6d8ca709ba9b5b238b8919a06c2b2dc3903535f452aac965a15d01713d43"
+      "sha256": "8d5117f18a3f80eb6670cfb04f0a42a103195972bfdf429d2181587958ec4c38"
     },
     {
-      "coordinate": "curse.maven:power-grid-1321420:7714613",
+      "coordinate": "curse.maven:power-grid-1321420:8880703",
       "role": "upstream_original",
-      "sha256": "390f8d34b8bdf4c55ed198f51e03a37ceb74e717cfdebdff315c450187f74b3a"
+      "sha256": "9a0a0cdb6b60d42bfaa8898d606e4a1a084e09335a62ce0853549a3bf6027991"
     },
     {
       "coordinate": "dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.5",
