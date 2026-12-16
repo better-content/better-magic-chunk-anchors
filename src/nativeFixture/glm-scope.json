@@ -334,7 +334,7 @@
     },
     "net.minecraftforge.registries.RegistryObject": {
       "coordinate": "mappedForgeSdk",
-      "sha256": "a3dafdba150a8c07a1b72d38d66b3b02a133118f62e77433a099ea45cd7b63d2"
+      "sha256": "02c46815e7b8d1c218e88e555c735a3c980354a352cea5f17f67ea39c025bb60"
     },
     "wayoftime.bloodmagic.BloodMagic": {
       "coordinate": "curse.maven:blood-magic-224791:8516586",
@@ -379,7 +379,7 @@
     "net.minecraftforge.common.loot.LootModifierManager": "189fc5d8f28c881a070b56df6d0ce8dffd164010d40838b42f173407bd345a84",
     "net.minecraftforge.common.loot.IGlobalLootModifier": "6a07c083239f982b9779006aa68d31c72591204ad164771f39c2af4cec681030",
     "net.minecraftforge.registries.ForgeRegistry": "13bd124d9cb8733eed11812a1228a0189a9cfa49837c866fc9dff14c6de77606",
-    "net.minecraftforge.registries.RegistryObject": "a3dafdba150a8c07a1b72d38d66b3b02a133118f62e77433a099ea45cd7b63d2",
+    "net.minecraftforge.registries.RegistryObject": "02c46815e7b8d1c218e88e555c735a3c980354a352cea5f17f67ea39c025bb60",
     "com.mojang.serialization.Codec": "e3397a5528925def3d0f68a3057ae38ebf9cd47ac7c1023d89f4dd8b8894917c",
     "com.mojang.serialization.MapCodec": "aa3e0984fe95a0b05805a6816779e014412e1fd9eba6f8a5ae491cbbc5681c91",
     "com.mojang.serialization.codecs.RecordCodecBuilder": "2e9444a76586d507872d354f6e00f6c4bde6d897ca4e8d5d2cd73928d9978ed8",
